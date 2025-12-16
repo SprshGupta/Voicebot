@@ -1,0 +1,9 @@
+version: 3
+agent:
+  authtoken: 2vw5uo4AffXsyweM9D3pIgGtRxA_5dB4D7qyyBazNsxewKVVg
+endpoints:
+  - name: voicebot
+    url: gecko-top-painfully.ngrok-free.app
+    upstream:
+      url: 7860
+ 

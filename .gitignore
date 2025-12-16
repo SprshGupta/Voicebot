@@ -1,0 +1,16 @@
+webs_env/
+
+# Secrets & common python junk
+.env
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+venv/
+
+# Ignore zip artifacts
+*.zip
+.DS_Store
+server/venv/*
+client/node_modules/*
+

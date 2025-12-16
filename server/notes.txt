@@ -1,0 +1,155 @@
+ sudo nano /etc/asterisk/pjsip.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/pjsip.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/pjsip.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/extensions.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/extensions.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/pjsip.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/pjsip.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ sudo nano /etc/asterisk/ari.conf
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ ^C
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ ^C
+ubuntu@ip-172-31-8-247:~/voicebot/Testing/pipecat$ 
+
+
+########### AESTRSIK SETUP #####
+
+
+
+Start Asterisk:
+bash
+# As daemon (background process)
+sudo systemctl start asterisk
+
+# Enable auto-start on boot
+sudo systemctl enable asterisk
+
+# Check status
+sudo systemctl status asterisk
+Run in Console Mode (for testing):
+bash
+# Interactive console
+sudo asterisk -rvvv
+
+# Or connect to running instance
+sudo asterisk -r
+Stop Asterisk:
+bash
+sudo systemctl stop asterisk
+
+# Or from CLI
+sudo asterisk -rx "core stop now"
+Basic Configuration
+Initial Setup:
+Edit main config:
+
+bash
+sudo nano /etc/asterisk/sip.conf
+Add basic SIP transport:
+
+text
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+Create a SIP endpoint:
+
+bash
+sudo nano /etc/asterisk/sip.conf
+text
+[1001]
+type=endpoint
+context=default
+disallow=all
+allow=ulaw,alaw
+auth=1001
+aors=1001
+
+[1001]
+type=auth
+auth_type=userpass
+password=1234
+username=1001
+
+[1001]
+type=aor
+max_contacts=1
+Create dialplan:
+
+bash
+sudo nano /etc/asterisk/extensions.conf
+text
+[default]
+exten => 1001,1,Answer()
+same => n,Playback(hello-world)
+same => n,Hangup()
+
+exten => _1XXX,1,Dial(SIP/${EXTEN})
+same => n,Hangup()
+Reload Configuration
+From Linux command line:
+bash
+sudo asterisk -rx "core reload"
+From Asterisk CLI (if connected):
+bash
+core reload
+Reload specific modules:
+bash
+# From system command line
+sudo asterisk -rx "sip reload"
+sudo asterisk -rx "dialplan reload"
+
+# From Asterisk CLI
+sip reload
+dialplan reload
+Common CLI Commands for Monitoring
+bash
+# Connect to CLI
+sudo asterisk -r
+
+# Common commands once in CLI:
+sip show peers          # Show SIP peers/endpoints
+sip show registry       # Show SIP registrations
+core show channels      # Show active calls
+dialplan show           # Show loaded dialplan
+module show             # Show loaded modules
+logger reload           # Reload log settings
+Firewall Configuration
+bash
+# Open SIP port (5060) and RTP ports (10000-20000)
+sudo ufw allow 5060/udp
+sudo ufw allow 5060/tcp
+sudo ufw allow 10000:20000/udp
+
+# Or for iptables
+sudo iptables -A INPUT -p udp --dport 5060 -j ACCEPT
+sudo iptables -A INPUT -p udp --dport 10000:20000 -j ACCEPT
+Troubleshooting
+Check if Asterisk is running:
+bash
+ps aux | grep asterisk
+netstat -tlnp | grep 5060
+View logs:
+bash
+sudo tail -f /var/log/asterisk/messages
+sudo tail -f /var/log/asterisk/full
+Common issues:
+Port 5060 in use: Stop other SIP services or change port in sip.conf
+
+Permission denied: Run with sudo or check user permissions
+
+Module not loaded: Check modules.conf and run module load <module_name>
+
+Test Your Installation
+Start Asterisk: sudo systemctl start asterisk
+
+Connect to CLI: sudo asterisk -r
+
+Check SIP status: sip show peers
+
+Register a SIP phone to your server's IP on port 5060
+
+Make a test call to extension 1001
+
+This should get you a basic Asterisk PBX running! The console mode (-r) is particularly useful for debugging and learning.
+
+

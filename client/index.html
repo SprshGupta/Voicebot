@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipecat Voice Bot</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1>🤖 Pipecat Voice Bot</h1>
+      <p>Ask about flights, check status, or get help!</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-info">
+        <div class="status-label">Connection Status:</div>
+        <div class="status-indicator">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="connection-status">Disconnected</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="connect-btn" class="btn btn-connect">
+          <span class="btn-icon">🎤</span>
+          Connect
+        </button>
+        <button id="disconnect-btn" class="btn btn-disconnect" disabled>
+          <span class="btn-icon">🔇</span>
+          Disconnect
+        </button>
+      </div>
+    </div>
+
+    <!-- Conversation Display -->
+    <div class="conversation-panel">
+      <h3>Conversation</h3>
+      <div id="conversation-log" class="conversation-log">
+        <div class="message system">
+          <span class="message-icon">ℹ️</span>
+          <span class="message-text">Click "Connect" to start talking with the bot</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden audio element for bot speech -->
+    <audio id="bot-audio" autoplay></audio>
+
+    <!-- Debug Panel (collapsible) -->
+    <div class="debug-section">
+      <div class="debug-header" id="debug-toggle">
+        <span>🔍 Debug Log</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div id="debug-panel" class="debug-panel">
+        <div id="debug-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/app.ts"></script>
+</body>
+
+</html>
