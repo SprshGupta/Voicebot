@@ -14,3 +14,31 @@ venv/
 server/venv/*
 client/node_modules/*
 
+
+# Secrets
+.env.*
+!.env.example
+!**/env.example
+*.pem
+*.key
+
+# Build output
+client/dist/
+client/.vite/
+dist/
+build/
+
+# Python
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Logs / generated audio
+*.log
+logs/
+whisper_audio*/
+outputs/
+
+# IDE
+.idea/
+.vscode/
